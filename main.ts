@@ -1,7 +1,7 @@
 // dog-yelp-ono10 — one-line Yelp review from the dog.
 // Node 22, no dependencies. Writes the entry to /output/entry.txt.
 
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 const line =
   "★★★★☆ The chef eats the steak and serves me the apology, but he sleeps on the floor when thunder scares me. Booked for life.";
@@ -22,5 +22,10 @@ if (line.trim().length === 0) {
 
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", line, "utf8");
+
+const readBack = readFileSync("/output/entry.txt", "utf8");
+if (readBack !== line) {
+  throw new Error("read-back self-check failed: /output/entry.txt does not exactly equal the entry line");
+}
 
 console.log(`wrote /output/entry.txt (${charCount} chars)`);
